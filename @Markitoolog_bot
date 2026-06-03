@@ -1,0 +1,28 @@
+import logging
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+
+logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+
+BOT_TOKEN = "BU_YERGA_O'Z_TOKENINGIZNI_YOZING"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user = update.effective_user
+    await update.message.reply_text(f"👋 Salom, {user.first_name}!\n\n/start - Boshlash\n/help - Yordam")
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📚 Yordam:\n/start - Qayta boshlash\n/help - Yordam")
+
+async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(f"Siz yozdingiz: {update.message.text}")
+
+def main():
+    app = Application.builder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))
+    print("Bot ishga tushdi ✅")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
